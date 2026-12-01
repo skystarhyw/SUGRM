@@ -75,7 +75,8 @@ class SUGRM():
                 labels_m = batch_data['labels']['M'].view(-1).to(self.args.device)
                 indexes = batch_data['index'].view(-1)
                 self.init_labels(indexes, labels_m)
-                self.save_index()
+        # collect the +3 / -3 indexes once, after every label is set
+        self.save_index()
 
         # initilize results
         logger.info("Start training...")
